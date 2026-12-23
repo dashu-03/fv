@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FV影视 — 轻快纯粹的 Android 影音播放器</title>
+  <meta name="description" content="FV影视是一款专为 Android 手机与平板打造的轻量级影音播放客户端，支持自定义资源配置、电视直播、悬浮小窗、投屏观看与深浅双主题。" />
+  <link rel="icon" type="image/png" href="./assets/fv-logo.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 极简亮色顶栏（复刻 dji.com/cn 48~52px 清爽白底 + 悬停黑底线细节） -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#hero" aria-label="FV影视 官网首页">
+        <img class="brand-logo" src="./assets/fv-logo.png" alt="FV影视 Logo" width="24" height="24" />
+        <span class="brand-name">FV影视</span>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#hero">首页</a>
+        <a href="#showcase-grid">核心界面</a>
+        <a href="#theme-stage">深浅主题</a>
+        <a href="#phone-gallery">手机端</a>
+        <a href="#download">版本下载</a>
+        <a href="#changelog">更新日志</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="version-plain" data-version-badge>v3.0.1</span>
+      </div>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="展开菜单" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="6.5" x2="20" y2="6.5"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17.5" x2="20" y2="17.5"/>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"/>
+          <line x1="18" y1="6" x2="6" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- 纯白极简移动端菜单（无刺眼大蓝条，和亮色顶栏浑然一体） -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <div class="mobile-nav-list">
+        <a href="#hero">双端首页</a>
+        <a href="#showcase-grid">核心界面</a>
+        <a href="#theme-stage">深浅主题</a>
+        <a href="#phone-gallery">手机端体验</a>
+        <a href="#changelog">更新日志</a>
+        <a class="mobile-nav-download" href="#download">立即下载 <span data-version-badge>v3.0.1</span></a>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav-scrim" id="mobileNavScrim" hidden></div>
+
+  <main>
+    <!-- ==========================================================
+         一、亮色棚拍首屏 Hero（干净纯浅灰白，零花哨彩色渐变）
+         ========================================================== -->
+    <section class="hero" id="hero">
+      <div class="hero-content">
+        <p class="hero-kicker reveal">专为 Android 手机与平板打造</p>
+        <h1 class="hero-title reveal">FV影视</h1>
+        <p class="hero-subtitle reveal">轻快纯粹，大小屏皆从容。</p>
+
+        <div class="hero-actions reveal">
+          <a class="btn-outline-pill" href="#showcase-grid">
+            <span>了解更多</span>
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+          </a>
+          <a class="btn-outline-pill" href="#download">
+            <span>立即下载</span>
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+          </a>
+        </div>
+
+        <div class="hero-device-stage reveal">
+          <figure class="hw-tablet hw-hero-tablet" data-lightbox="./assets/screen-tablet-home-light.jpg" data-caption="FV 平板端首页 · 双栏焦点推荐与正在追">
+            <div class="hw-tablet-frame">
+              <img src="./assets/screen-tablet-home-light.jpg" alt="FV 平板端真实首页界面" loading="eager" />
+            </div>
+          </figure>
+
+          <figure class="hw-phone hw-hero-phone" data-lightbox="./assets/screen-phone-home.jpg" data-caption="FV 手机端首页 · 单手轻快浏览">
+            <div class="hw-phone-frame">
+              <span class="hw-phone-camera" aria-hidden="true"></span>
+              <img src="./assets/screen-phone-home.jpg" alt="FV 手机端真实首页界面" loading="eager" />
+            </div>
+          </figure>
+
+          <div class="stage-floor-shadow" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         二、DJI 标志性 2×2 大画幅浅灰展陈网格（纯白页面 + 16px 精准留白缝）
+         ========================================================== -->
+    <section class="dji-grid-section" id="showcase-grid">
+      <div class="dji-grid-2">
+        <!-- 卡片 1：平板端视频播放页 -->
+        <article class="dji-card reveal">
+          <div class="dji-card-head">
+            <p class="dji-eyebrow">平板端视频播放</p>
+            <h2>宽屏观影，顺手选集</h2>
+            <p class="dji-sub">左屏大视野配右侧选集，支持 3 倍速、去广告、小窗与无线投屏。</p>
+            <div class="dji-links">
+              <button class="dji-text-link" type="button" data-lightbox="./assets/screen-tablet-player.jpg" data-caption="FV 平板端视频播放页 · 爱情公寓1">查看大图 ›</button>
+              <a class="dji-text-link" href="#download">立即体验 ›</a>
+            </div>
+          </div>
+          <div class="dji-card-media">
+            <figure class="hw-tablet card-tablet" data-lightbox="./assets/screen-tablet-player.jpg" data-caption="FV 平板端视频播放页 · 爱情公寓1">
+              <div class="hw-tablet-frame">
+                <img src="./assets/screen-tablet-player.jpg" alt="FV 平板端真实视频播放页" loading="lazy" />
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <!-- 卡片 2：手机端视频播放页 -->
+        <article class="dji-card reveal">
+          <div class="dji-card-head">
+            <p class="dji-eyebrow">手机端视频播放</p>
+            <h2>单手播控，切源直达</h2>
+            <p class="dji-sub">双击暂停、长按倍速、断点续播与离线缓存，随时随地流畅追剧。</p>
+            <div class="dji-links">
+              <button class="dji-text-link" type="button" data-lightbox="./assets/screen-phone-player.jpg" data-caption="FV 手机端视频播放页 · 爱情公寓1">查看大图 ›</button>
+              <a class="dji-text-link" href="#download">立即体验 ›</a>
+            </div>
+          </div>
+          <div class="dji-card-media dji-media-phone">
+            <figure class="hw-phone card-phone" data-lightbox="./assets/screen-phone-player.jpg" data-caption="FV 手机端视频播放页 · 爱情公寓1">
+              <div class="hw-phone-frame">
+                <span class="hw-phone-camera" aria-hidden="true"></span>
+                <img src="./assets/screen-phone-player.jpg" alt="FV 手机端真实视频播放页" loading="lazy" />
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <!-- 卡片 3：平板端电视直播页 -->
+        <article class="dji-card reveal">
+          <div class="dji-card-head">
+            <p class="dji-eyebrow">电视直播</p>
+            <h2>精彩直播，节目同步</h2>
+            <p class="dji-sub">导入自定义直播列表即可观看，同频道多线路聚合、实时节目进度一目了然。</p>
+            <div class="dji-links">
+              <button class="dji-text-link" type="button" data-lightbox="./assets/screen-tablet-live.jpg" data-caption="FV 平板端电视直播页 · 焦点预览与多列频道墙">查看大图 ›</button>
+              <a class="dji-text-link" href="#phone-gallery">查看手机端 ›</a>
+            </div>
+          </div>
+          <div class="dji-card-media">
+            <figure class="hw-tablet card-tablet" data-lightbox="./assets/screen-tablet-live.jpg" data-caption="FV 平板端电视直播页 · 焦点预览与多列频道墙">
+              <div class="hw-tablet-frame">
+                <img src="./assets/screen-tablet-live.jpg" alt="FV 平板端真实电视直播页" loading="lazy" />
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <!-- 卡片 4：平板端聚合搜索结果页 -->
+        <article class="dji-card reveal">
+          <div class="dji-card-head">
+            <p class="dji-eyebrow">聚合搜索</p>
+            <h2>一次搜索，多源直达</h2>
+            <p class="dji-sub">输入片名同时检索多个自定义配置，高匹配结果置顶大卡直达播放与收藏。</p>
+            <div class="dji-links">
+              <button class="dji-text-link" type="button" data-lightbox="./assets/screen-tablet-search.jpg" data-caption="FV 平板端搜索结果页 · 爱情公寓">查看大图 ›</button>
+              <a class="dji-text-link" href="#phone-gallery">查看手机端 ›</a>
+            </div>
+          </div>
+          <div class="dji-card-media">
+            <figure class="hw-tablet card-tablet" data-lightbox="./assets/screen-tablet-search.jpg" data-caption="FV 平板端搜索结果页 · 爱情公寓">
+              <div class="hw-tablet-frame">
+                <img src="./assets/screen-tablet-search.jpg" alt="FV 平板端真实搜索结果页" loading="lazy" />
+              </div>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         三、中间局部深空黑焦点舞台（你点赞的图 3 风格，拉开整页明暗反差）
+         ========================================================== -->
+    <section class="section-obsidian" id="theme-stage">
+      <div class="container">
+        <div class="editorial-head editorial-dark reveal">
+          <p class="eyebrow">DAY &amp; NIGHT</p>
+          <h2 class="title-gradient-light">昼夜随心，沉浸于每一寸视界。</h2>
+          <p class="editorial-lead">
+            支持浅色与深色双主题一键切换。强光下清爽通透，夜间观影柔和护眼，大小屏排版同样舒展耐看。
+          </p>
+
+          <div class="segmented-switch" role="tablist" aria-label="界面主题预览切换">
+            <button class="seg-pill is-active" type="button" role="tab" aria-selected="true" data-theme-target="dark">深色模式</button>
+            <button class="seg-pill" type="button" role="tab" aria-selected="false" data-theme-target="light">浅色模式</button>
+          </div>
+        </div>
+
+        <div class="obsidian-showcase reveal">
+          <div class="studio-rim-glow" aria-hidden="true"></div>
+          <figure class="hw-tablet hw-showcase-tablet" id="themeTabletFigure" data-lightbox="./assets/screen-tablet-home-dark.jpg" data-caption="FV 平板端首页 · 深色模式">
+            <div class="hw-tablet-frame hw-frame-dark">
+              <img class="theme-img is-visible" id="themeImgDark" src="./assets/screen-tablet-home-dark.jpg" alt="FV 平板端深色模式真实界面" loading="lazy" />
+              <img class="theme-img" id="themeImgLight" src="./assets/screen-tablet-home-light.jpg" alt="FV 平板端浅色模式真实界面" loading="lazy" />
+            </div>
+          </figure>
+        </div>
+
+        <div class="obsidian-metrics reveal">
+          <div class="o-metric">
+            <strong>轻快流畅</strong>
+            <span>原生精心打磨，启动迅速、滑动跟手</span>
+          </div>
+          <div class="o-metric">
+            <strong>双端适配</strong>
+            <span>同一安装包，自动贴合手机与平板视野</span>
+          </div>
+          <div class="o-metric">
+            <strong>顺手播控</strong>
+            <span>手势调速、小窗播放、自动断点续看</span>
+          </div>
+          <div class="o-metric">
+            <strong>隐私安心</strong>
+            <span>无需注册登录，记录仅保存在本地</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         四、回归纯白画布：DJI 3 列手机端随行画廊（首页 / 直播 / 搜索）
+         ========================================================== -->
+    <section class="dji-section-light" id="phone-gallery">
+      <div class="container">
+        <div class="section-title-block reveal">
+          <h2>掌上同样从容</h2>
+          <p>专为单手操作优化的手机端界面，点播、直播与多源搜索随手切换。</p>
+        </div>
+      </div>
+
+      <div class="dji-grid-3">
+        <article class="dji-card dji-card-tall reveal">
+          <div class="dji-card-head">
+            <p class="dji-eyebrow">手机首页</p>
+            <h3>焦点推荐与我的频道</h3>
+            <p class="dji-sub">自定义频道排序，热门内容一览无余。</p>
+          </div>
+          <div class="dji-card-media dji-media-phone">
+            <figure class="hw-phone card-phone-sm" data-lightbox="./assets/screen-phone-home.jpg" data-caption="FV 手机端首页">
+              <div class="hw-phone-frame">
+                <span class="hw-phone-camera" aria-hidden="true"></span>
+                <img src="./assets/screen-phone-home.jpg" alt="FV 手机端首页真实截屏" loading="lazy" />
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article class="dji-card dji-card-tall reveal">
+          <div class="dji-card-head">
+            <p class="dji-eyebrow">手机直播</p>
+            <h3>频道聚合与实时进度</h3>
+            <p class="dji-sub">一眼看到正在播什么，一键检测可用线路。</p>
+          </div>
+          <div class="dji-card-media dji-media-phone">
+            <figure class="hw-phone card-phone-sm" data-lightbox="./assets/screen-phone-live.jpg" data-caption="FV 手机端电视直播页">
+              <div class="hw-phone-frame">
+                <span class="hw-phone-camera" aria-hidden="true"></span>
+                <img src="./assets/screen-phone-live.jpg" alt="FV 手机端电视直播真实截屏" loading="lazy" />
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article class="dji-card dji-card-tall reveal">
+          <div class="dji-card-head">
+            <p class="dji-eyebrow">手机搜索</p>
+            <h3>置顶主卡与关联作品</h3>
+            <p class="dji-sub">多源结果智能合并，直达播放与收藏。</p>
+          </div>
+          <div class="dji-card-media dji-media-phone">
+            <figure class="hw-phone card-phone-sm" data-lightbox="./assets/screen-phone-search.jpg" data-caption="FV 手机端聚合搜索结果页 · 爱情公寓">
+              <div class="hw-phone-frame">
+                <span class="hw-phone-camera" aria-hidden="true"></span>
+                <img src="./assets/screen-phone-search.jpg" alt="FV 手机端搜索结果真实截屏" loading="lazy" />
+              </div>
+            </figure>
+          </div>
+        </article>
+      </div>
+
+      <p class="zoom-hint reveal">提示：点击页面内任意设备屏幕，均可全屏查看高清原图</p>
+    </section>
+
+    <!-- ==========================================================
+         五、清爽浅灰下载区（复刻 dji.com/cn 页脚前浅灰通栏服务带）
+         ========================================================== -->
+    <section class="download-band" id="download">
+      <div class="container download-inner reveal">
+        <img class="download-icon" src="./assets/fv-logo.png" alt="FV影视 应用图标" width="56" height="56" />
+        <h2>立即获取 FV影视</h2>
+        <p class="download-meta">
+          <span data-spec-version>v3.0.1</span>
+          <i>·</i>
+          <span data-spec-os>适用于 Android 13 及以上</span>
+          <i>·</i>
+          <span data-spec-date>2026-12-23</span>
+          <i>·</i>
+          <span data-spec-size>正式版安装包</span>
+        </p>
+
+        <div class="download-cta-row">
+          <a class="btn-dji-blue btn-dji-lg" data-download-link href="https://github.com/dashu-03/fv/releases/latest/download/fv-release.apk" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 3.5v9"/>
+              <path d="M6.5 9.5L10 13l3.5-3.5"/>
+              <path d="M4.5 16h11"/>
+            </svg>
+            <span>下载 Android 安装包</span>
+          </a>
+          <a class="btn-outline-pill btn-pill-lg" data-releases-link href="https://github.com/dashu-03/fv/releases" target="_blank" rel="noopener noreferrer">
+            <span>全部历史版本</span>
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         六、极简纯白更新日志（v2.0.1 ~ v3.0.1 共 4 版，每版 3 行）
+         ========================================================== -->
+    <section class="changelog-section" id="changelog">
+      <div class="container changelog-container reveal">
+        <div class="changelog-head">
+          <h2>更新日志</h2>
+          <a data-releases-link href="https://github.com/dashu-03/fv/releases" target="_blank" rel="noopener noreferrer">历史版本 ›</a>
+        </div>
+
+        <div class="changelog-list" id="changelogTimeline">
+          <article class="log-row">
+            <div class="log-left">
+              <div class="log-ver-wrap">
+                <strong class="log-ver">v3.0.1</strong>
+                <span class="log-latest-tag">最新</span>
+              </div>
+              <time class="log-date">2026-12-23</time>
+            </div>
+            <ul class="log-items">
+              <li>新增无线投屏与局域网浏览器观看，支持悬浮小窗自由拖拽缩放与后台纯音频听剧</li>
+              <li>升级跳过片头片尾与广告片段标记体验，支持精细微调与误检一键恢复</li>
+              <li>新增点播视频离线缓存与本地极速起播，优化四档视频缓存上限与全局设置交互</li>
+            </ul>
+          </article>
+
+          <article class="log-row">
+            <div class="log-left">
+              <strong class="log-ver">v3.0.0</strong>
+              <time class="log-date">2026-11-18</time>
+            </div>
+            <ul class="log-items">
+              <li>全新视觉与交互架构升级，同一安装包自适应 Android 手机单手操作与平板双栏大屏</li>
+              <li>升级搜索结果置顶直达卡片与海报宫格，支持多源并发检索、测速推荐与快速切换</li>
+              <li>全面支持浅色与深色双主题随心切换，补充全站加载过渡效果与无闪烁流畅滚动</li>
+            </ul>
+          </article>
+
+          <article class="log-row">
+            <div class="log-left">
+              <strong class="log-ver">v2.5.0</strong>
+              <time class="log-date">2026-09-20</time>
+            </div>
+            <ul class="log-items">
+              <li>新增电视直播模块，支持导入自定义直播列表、同频道多线路聚合与实时节目单进度</li>
+              <li>新增直播焦点预览、一键批量检测可用线路、自动记忆上次线路与断流重连保护</li>
+              <li>增强自定义配置智能解析与批量导入能力，支持单源测试预览与自定义广告过滤规则</li>
+            </ul>
+          </article>
+
+          <article class="log-row">
+            <div class="log-left">
+              <strong class="log-ver">v2.0.1</strong>
+              <time class="log-date">2026-07-12</time>
+            </div>
+            <ul class="log-items">
+              <li>打造轻快纯粹的本地视频播放体验，支持双击暂停、长按倍速、亮度音量手势与断点续播</li>
+              <li>上线首页焦点轮播与自定义「我的频道」拖拽排序，自由整理常用分类</li>
+              <li>新增本地观看历史、收藏媒体库、无痕隐私模式及分项缓存用量清理</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 右下角快捷浮标（下载 + 返回顶部） -->
+  <div class="fab-stack" aria-label="快捷入口">
+    <a class="fab-btn fab-blue" href="#download" title="立即下载安装包" aria-label="立即下载安装包">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 4v12"/>
+        <path d="M7 11l5 5 5-5"/>
+        <path d="M5 20h14"/>
+      </svg>
+    </a>
+    <button class="fab-btn fab-light" type="button" id="backToTopBtn" title="返回顶部" aria-label="返回顶部">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- 高清截图全屏灯箱 -->
+  <div class="lightbox-backdrop" id="lightboxModal" hidden>
+    <button class="lightbox-close" type="button" id="lightboxClose" aria-label="关闭大图">×</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <!-- 深哑光炭灰页脚（复刻 dji.com/cn 底部沉稳炭灰收尾） -->
+  <footer class="site-footer" id="compliance">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="./assets/fv-logo.png" alt="FV影视" width="22" height="22" />
+          <strong>FV影视</strong>
+          <span>轻量级 Android 影音播放客户端</span>
+        </div>
+        <div class="footer-links">
+          <a href="#showcase-grid">核心界面</a>
+          <a href="#theme-stage">深浅主题</a>
+          <a href="#phone-gallery">手机端</a>
+          <a href="#download">版本下载</a>
+          <a data-releases-link href="https://github.com/dashu-03/fv/releases" target="_blank" rel="noopener noreferrer">历史版本</a>
+        </div>
+      </div>
+
+      <p class="footer-disclaimer">
+        免责声明：FV影视是一款纯本地 Android 媒体播放与自定义配置管理工具，软件本身不存储、不托管、不内置也不分发任何版权音视频内容或第三方资源站点。官网页面中展示的界面内容与示例标签（如资源 1、资源 2）仅作排版与交互演示；所有外部数据均由用户自行配置并独立承担合规责任。
+      </p>
+
+      <div class="footer-bottom">
+        <span>© 2026 FV影视</span>
+        <span>纯本地客户端 · 无需注册登录</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./main.js"></script>
+</body>
+</html>
