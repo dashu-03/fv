@@ -32,13 +32,17 @@
 
 html {
   width: 100%;
+  max-width: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: var(--header-h);
+  overflow-x: clip;
 }
 
 body {
   width: 100%;
+  max-width: 100%;
   margin: 0;
+  overflow-x: clip;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
   color: var(--ink-main);
   background: var(--bg-white);
@@ -48,8 +52,13 @@ body {
 }
 
 main,
-footer {
+footer,
+.feature-section,
+.download-band,
+.changelog-section {
   width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
   overflow-x: clip;
 }
 
@@ -445,6 +454,7 @@ img {
 
 .hero-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 14px;
@@ -651,18 +661,20 @@ img {
 
 .dji-pair-grid {
   display: grid;
-  grid-template-columns: 1.58fr 1fr;
+  grid-template-columns: minmax(0, 1.58fr) minmax(0, 1fr);
   gap: 20px;
   width: 100%;
   padding: 0 20px;
 }
 
 .dji-pair-grid.pair-reverse {
-  grid-template-columns: 1fr 1.58fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.58fr);
 }
 
 /* 清透白玻圆角展示卡（告别灰暗底块，通透干净） */
 .dji-card {
+  min-width: 0;
+  width: 100%;
   background: linear-gradient(180deg, #ffffff 0%, #fafbff 100%);
   border: 1px solid rgba(15, 23, 42, 0.065);
   border-radius: 24px;
@@ -722,6 +734,7 @@ img {
 
 .dji-card-media {
   width: 100%;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -729,11 +742,13 @@ img {
 
 .pair-tablet {
   width: 100%;
+  min-width: 0;
   max-width: 720px;
 }
 
 .pair-phone {
   width: 232px;
+  max-width: 100%;
 }
 
 /* 视频播放四大进阶能力卡片（与上方清透白玻卡片统一风格） */
@@ -746,6 +761,8 @@ img {
 }
 
 .dji-mini-card {
+  min-width: 0;
+  width: 100%;
   background: linear-gradient(180deg, #ffffff 0%, #fafbff 100%);
   border: 1px solid rgba(15, 23, 42, 0.065);
   border-radius: 20px;
@@ -867,8 +884,14 @@ img {
 
 .obsidian-showcase {
   position: relative;
+  width: 100%;
   max-width: 940px;
   margin: 0 auto 74px;
+}
+
+.hw-showcase-tablet {
+  width: 100%;
+  max-width: 100%;
 }
 
 .studio-rim-glow {
@@ -903,13 +926,14 @@ img {
 
 .obsidian-metrics {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 28px;
   padding-top: 42px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .o-metric {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -1078,6 +1102,7 @@ img {
 }
 
 .log-items {
+  min-width: 0;
   margin: 0;
   padding-left: 18px;
   color: var(--ink-secondary);
@@ -1085,6 +1110,7 @@ img {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  overflow-wrap: anywhere;
 }
 
 /* ===========================
@@ -1268,7 +1294,7 @@ img {
 @media (max-width: 1040px) {
   .dji-pair-grid,
   .dji-pair-grid.pair-reverse {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .dji-feature-strip {
@@ -1276,11 +1302,17 @@ img {
   }
 
   .obsidian-metrics {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
   }
 }
 
 @media (max-width: 768px) {
+  /* 移动端与苹果官网一致采用文档流顶栏，避免国产浏览器地址栏折叠时裁切半截顶栏 */
+  .site-header {
+    position: relative;
+  }
+
   .container,
   .header-inner {
     padding: 0 18px;
@@ -1309,12 +1341,15 @@ img {
   }
 
   .hw-hero-tablet {
-    width: 82%;
-    max-width: 82%;
+    flex: 0 0 80%;
+    width: 80%;
+    max-width: 80%;
   }
 
   .hw-hero-phone {
+    flex: 0 0 28%;
     width: 28%;
+    max-width: 28%;
     margin-left: -10%;
     margin-bottom: -8px;
   }
@@ -1347,7 +1382,7 @@ img {
   }
 
   .dji-feature-strip {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 14px 14px 0;
     gap: 14px;
   }
@@ -1390,7 +1425,7 @@ img {
   }
 
   .log-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
 }

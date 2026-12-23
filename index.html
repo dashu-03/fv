@@ -6,7 +6,7 @@
   <title>FV影视 — 轻快纯粹的 Android 影音播放器</title>
   <meta name="description" content="FV影视是一款专为 Android 手机与平板打造的轻量级影音播放客户端，支持自定义资源配置、电视直播、悬浮小窗、投屏观看与深浅双主题。" />
   <link rel="icon" type="image/png" href="./assets/fv-logo.png" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=20261223" />
 </head>
 <body>
   <!-- 极简亮色顶栏：全部按核心功能划分，不再割裂平板与手机 -->
@@ -176,27 +176,27 @@
         </article>
       </div>
 
-      <!-- 视频播放四大核心进阶能力（去广告投屏 / 离线下载 / 标记广告 / 标记片头尾） -->
+      <!-- 视频播放四大核心进阶能力（智能去广告 / 去广告投屏 / 离线缓存与预取 / 跳片头尾） -->
       <div class="dji-feature-strip reveal">
+        <article class="dji-mini-card">
+          <span class="mini-kicker">广告净化</span>
+          <h3>智能识别与手动标注去广告</h3>
+          <p>解析视频流结构，结合域名、路径与时长指纹识别片头和中插广告，并带正片防误伤校验；也可手动框选微调，一次标记全源生效。</p>
+        </article>
         <article class="dji-mini-card">
           <span class="mini-kicker">大屏联动</span>
           <h3>去广告投屏与局域网观看</h3>
-          <p>一键投屏到电视或盒子并自动过滤片中广告；同一 Wi-Fi 下也可复制链接，用电脑或平板浏览器直接观看。</p>
+          <p>通过内置本地代理先过滤广告再推流，支持在线与离线视频无线投屏电视；同 Wi-Fi 下电脑和平板浏览器打开链接即可直接观看。</p>
         </article>
         <article class="dji-mini-card">
           <span class="mini-kicker">离线追剧</span>
-          <h3>视频离线下载与本地秒播</h3>
-          <p>支持独立选源与批量缓存剧集，自带下载列表管理与检索，已缓存内容无需等待即可本地极速起播。</p>
+          <h3>并发离线缓存与智能预取</h3>
+          <p>下载前自动剔除广告片段，支持多路并发、断点续传与本地秒播；播放时自动预取后续片段并预热下一集，切集更顺滑。</p>
         </article>
         <article class="dji-mini-card">
-          <span class="mini-kicker">精准净化</span>
-          <h3>手动标记广告</h3>
-          <p>进度条直观标出疑似广告区间，支持局部放大精调起止位置，误检片段可一键删除或恢复。</p>
-        </article>
-        <article class="dji-mini-card">
-          <span class="mini-kicker">连播更顺</span>
-          <h3>标记跳过片头片尾</h3>
-          <p>自由设定每部剧的片头与片尾跳过时长，拖动经过刻度时有清晰反馈，追剧自动跳过无需手动快进。</p>
+          <span class="mini-kicker">连播体验</span>
+          <h3>局部放大精调与整剧记忆</h3>
+          <p>自动聚焦片头或片尾并展开 5 分钟局部放大标尺，整秒微调、实时预览画面；整剧自动记忆跳过，手动拖入仍可安心看彩蛋。</p>
         </article>
       </div>
     </section>
@@ -456,6 +456,6 @@
     </div>
   </footer>
 
-  <script src="./main.js"></script>
+  <script src="./main.js?v=20261223"></script>
 </body>
 </html>
