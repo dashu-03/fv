@@ -5,18 +5,21 @@
 
 :root {
   --bg-white: #ffffff;
-  --bg-studio: #f5f5f7;
-  --bg-black: #000000;
-  --bg-footer: #242426;
-  --ink-main: #1a1a1c;
-  --ink-secondary: #555a64;
-  --ink-muted: #86868b;
-  --ink-light: #f5f5f7;
-  --ink-light-muted: #a1a1a6;
-  --border-subtle: rgba(26, 26, 28, 0.08);
+  --bg-studio: #f7f7f7;
+  --bg-service: #f5f5f5;
+  --bg-black: #0a0b0d;
+  --bg-footer: #272727;
+  --ink-main: #1a1a1a;
+  --ink-secondary: #595959;
+  --ink-muted: #8c8c8c;
+  --ink-light: #ffffff;
+  --ink-light-muted: #b3b3b3;
+  --dji-blue: #0070d5;
+  --dji-blue-hover: #005ec2;
+  --border-subtle: rgba(0, 0, 0, 0.06);
   --gutter: 16px;
   --radius-pill: 999px;
-  --header-h: 54px;
+  --header-h: 52px;
   --container-max: 1200px;
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -128,16 +131,16 @@ img {
   right: 0;
   z-index: 100;
   height: var(--header-h);
-  background: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid transparent;
+  border-bottom: 1px solid var(--border-subtle);
   transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .site-header.is-scrolled {
-  background: rgba(255, 255, 255, 0.96);
-  border-bottom-color: var(--border-subtle);
+  background: #ffffff;
+  border-bottom-color: rgba(0, 0, 0, 0.08);
 }
 
 .site-header.is-menu-open {
@@ -188,7 +191,7 @@ img {
   display: inline-flex;
   align-items: center;
   font-size: 13.5px;
-  color: rgba(26, 26, 28, 0.82);
+  color: #333333;
   transition: color 0.18s ease;
 }
 
@@ -347,7 +350,7 @@ img {
   position: relative;
   min-height: 92vh;
   padding: calc(var(--header-h) + 56px) 24px 80px;
-  background: radial-gradient(80% 70% at 50% 0%, #ffffff 0%, #f5f5f7 68%, #efeff2 100%);
+  background: linear-gradient(180deg, #f3f5f8 0%, #f7f7f7 58%, #ffffff 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -528,40 +531,38 @@ img {
 }
 
 /* ===========================
-   二、DJI 标志性 2×2 & 3 列大画幅浅灰网格（纯白底 + 16px 白缝）
+   二、按功能组织的双端配对展陈区（平板 1.58fr : 手机 1fr，高度自然齐平）
    =========================== */
-.dji-grid-section {
+.feature-section {
   background: var(--bg-white);
-  padding: var(--gutter);
+  padding: 92px 0 24px;
 }
 
-.dji-grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gutter);
+.feature-section + .feature-section {
+  padding-top: 76px;
 }
 
-.dji-grid-3 {
+.dji-pair-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 1.58fr 1fr;
   gap: var(--gutter);
   padding: 0 var(--gutter);
+}
+
+.dji-pair-grid.pair-reverse {
+  grid-template-columns: 1fr 1.58fr;
 }
 
 /* 复刻 dji.com/cn 0px 利落直角浅灰棚拍卡 + 上方居中文字 + 下方产品 */
 .dji-card {
   background: var(--bg-studio);
-  padding: 56px 40px 48px;
+  padding: 48px 36px 44px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   text-align: center;
   overflow: hidden;
-}
-
-.dji-card-tall {
-  padding: 48px 28px 44px;
 }
 
 .dji-card-head {
@@ -610,14 +611,14 @@ img {
   padding: 0;
   font-family: inherit;
   font-size: 14px;
-  font-weight: 500;
-  color: var(--ink-main);
+  font-weight: 400;
+  color: #333333;
   cursor: pointer;
-  transition: opacity 0.18s ease;
+  transition: color 0.18s ease;
 }
 
 .dji-text-link:hover {
-  opacity: 0.65;
+  color: var(--dji-blue);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -629,17 +630,13 @@ img {
   justify-content: center;
 }
 
-.card-tablet {
+.pair-tablet {
   width: 100%;
-  max-width: 560px;
+  max-width: 720px;
 }
 
-.card-phone {
-  width: 240px;
-}
-
-.card-phone-sm {
-  width: 230px;
+.pair-phone {
+  width: 232px;
 }
 
 /* ===========================
@@ -813,9 +810,9 @@ img {
    五、清爽浅灰下载带（复刻 dji.com/cn 页脚前浅灰服务区）
    =========================== */
 .download-band {
-  background: var(--bg-studio);
+  background: var(--bg-service);
   padding: 96px 0;
-  margin-top: 40px;
+  margin-top: 32px;
 }
 
 .download-inner {
@@ -892,10 +889,11 @@ img {
 .changelog-head a {
   font-size: 14px;
   color: var(--ink-secondary);
+  transition: color 0.18s ease;
 }
 
 .changelog-head a:hover {
-  color: var(--ink-main);
+  color: var(--dji-blue);
   text-decoration: underline;
 }
 
@@ -1119,8 +1117,8 @@ img {
    响应式适配
    =========================== */
 @media (max-width: 1040px) {
-  .dji-grid-2,
-  .dji-grid-3 {
+  .dji-pair-grid,
+  .dji-pair-grid.pair-reverse {
     grid-template-columns: 1fr;
   }
 

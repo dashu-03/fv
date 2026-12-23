@@ -1,32 +1,23 @@
-# FV 官方网站（GitHub Pages + Releases 分发仓库）
+# FV影视
 
-本仓库为 **FV Android 影音客户端**的独立公开官网与 APK 分发仓库，与闭源的 Android 源码仓库完全隔离。
+一款专为 **Android 手机与平板**打造的轻快、纯粹影音播放客户端。界面清爽无干扰，无需注册登录，让你在大小屏上都能从容观影。
 
-## 目录结构
+- **官方网站**：https://dashu-03.github.io/fv/
+- **安装包下载**：https://github.com/dashu-03/fv/releases（适用于 Android 13 及以上系统，同一安装包自动适配手机与平板）
 
-```text
-fv-website/
-├── index.html                        # 旗舰极简风官网首页（纯静态，零构建依赖）
-├── styles.css                        # Apple / DJI 风格视觉排版、硬件设备框与响应式样式
-├── main.js                           # 滚动渐显、亮暗主题实景切换、全屏灯箱与版本同步
-├── version.json                      # 版本元数据（官网与 App 检查更新共用）
-└── assets/
-    ├── fv-logo.png                   # FV 真实品牌图标
-    ├── screen-tablet-home-light.jpg  # 平板端首页（浅色）
-    ├── screen-tablet-home-dark.jpg   # 平板端首页（深色）
-    ├── screen-phone-home.jpg         # 手机端首页
-    ├── screen-tablet-player.jpg      # 平板端视频播放页（已脱敏为 资源 1~5）
-    ├── screen-phone-player.jpg       # 手机端视频播放页（已脱敏为 资源 1~4）
-    ├── screen-tablet-live.jpg        # 平板端电视直播页
-    ├── screen-phone-live.jpg         # 手机端电视直播页
-    ├── screen-tablet-search.jpg      # 平板端聚合搜索结果页（已脱敏为 资源 1）
-    └── screen-phone-search.jpg       # 手机端聚合搜索结果页（已脱敏为 资源 1~2）
-```
+---
 
-## 发布到 GitHub Pages 步骤
+## 核心功能
 
-1. 公开仓库地址：`https://github.com/dashu-03/fv`（Pages 访问地址：`https://dashu-03.github.io/fv/`）。
-2. 在仓库 `Settings → Pages` 中，将 `Source` 设为 `Deploy from a branch`，分支选择 `main` / `/ (root)`，保存后等待约 1 分钟即可访问。
-3. 每次发版时：
-   - 在本仓库右侧 `Releases → Create a new release` 上传正式签名后的 `fv-release.apk`；
-   - 更新 `version.json` 中的 `version`、`releaseDate`、`changelog` 并提交，官网即自动更新。
+- **大小屏自适应体验**：同一款应用自动适配手机单手浏览与平板宽屏双栏布局，首页支持自定义「我的频道」排序与正在追续看。
+- **顺手沉浸的视频播放**：支持双击暂停、长按 3 倍速、左右滑定位、亮度音量手势调节与断点续播；内置跳过片头片尾、片中广告过滤与自定义标记。
+- **小窗、投屏与离线缓存**：支持悬浮小窗自由拖拽缩放、后台纯音频听剧、无线投屏电视与局域网浏览器观看，并支持点播视频离线缓存本地起播。
+- **电视直播与节目进度**：导入自定义直播列表即可观看，自动整合同一频道多条线路，实时展示当前播放节目与进度，支持一键测活与断流重连。
+- **多源聚合搜索**：输入片名即可同时在已添加的多个自定义配置中查找，高匹配结果置顶卡片直达播放与收藏，相关作品清晰呈现。
+- **深浅双主题与本地隐私**：支持浅色与深色模式一键切换；观看历史、收藏与配置均保存在本地设备，提供无痕隐私模式与分项缓存清理。
+
+---
+
+## 免责声明
+
+FV影视仅作为本地媒体播放与自定义配置管理工具，软件本身不存储、不托管、不内置也不分发任何版权音视频内容或第三方资源站点。所有外部数据均由用户自行配置，并请遵守当地法律法规。
