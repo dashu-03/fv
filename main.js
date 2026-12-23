@@ -63,17 +63,14 @@
     const container = document.getElementById("changelogTimeline");
     if (!container) return;
     container.innerHTML = entries
-      .map((entry, idx) => {
+      .map((entry) => {
         const itemsHtml = (entry.items || [])
           .map((item) => `<li>${escapeHtml(item)}</li>`)
           .join("");
-        const versionHtml = idx === 0
-          ? `<div class="log-ver-wrap"><strong class="log-ver">${escapeHtml(entry.version)}</strong><span class="log-latest-tag">最新</span></div>`
-          : `<strong class="log-ver">${escapeHtml(entry.version)}</strong>`;
         return `
           <article class="log-row">
             <div class="log-left">
-              ${versionHtml}
+              <strong class="log-ver">${escapeHtml(entry.version)}</strong>
               <time class="log-date">${escapeHtml(entry.date)}</time>
             </div>
             <ul class="log-items">${itemsHtml}</ul>
@@ -149,7 +146,32 @@
     const img = document.getElementById("lightboxImg");
     const caption = document.getElementById("lightboxCaption");
     const closeBtn = document.getElementById("lightboxClose");
+    const prevBtn = document.getElementById("lightboxPrev");
+    const nextBtn = document.getElementById("lightboxNext");
     if (!modal || !img || !caption) return;
+
+    // 按出现顺序去重收集页面全部真实截屏，支持画廊内左右切换
+    const seen = new Set();
+    const gallery = [];
+    document.querySelectorAll("[data-lightbox]").forEach((el) => {
+      const src = el.getAttribute("data-lightbox");
+      const text = el.getAttribute("data-caption") || "";
+      if (src && !seen.has(src)) {
+        seen.add(src);
+        gallery.push({ src, text });
+      }
+    });
+
+    let currentIndex = 0;
+
+    const showIndex = (idx) => {
+      if (gallery.length === 0) return;
+      currentIndex = (idx + gallery.length) % gallery.length;
+      const item = gallery[currentIndex];
+      img.src = item.src;
+      img.alt = item.text;
+      caption.textContent = `${item.text}  ·  ${currentIndex + 1} / ${gallery.length}`;
+    };
 
     const close = () => {
       modal.hidden = true;
@@ -160,19 +182,35 @@
         const src = el.getAttribute("data-lightbox");
         const text = el.getAttribute("data-caption") || "";
         if (!src) return;
-        img.src = src;
-        img.alt = text;
-        caption.textContent = text;
+        const found = gallery.findIndex((item) => item.src === src);
+        if (found >= 0) {
+          showIndex(found);
+        } else {
+          img.src = src;
+          img.alt = text;
+          caption.textContent = text;
+        }
         modal.hidden = false;
       });
     });
 
+    prevBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      showIndex(currentIndex - 1);
+    });
+    nextBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      showIndex(currentIndex + 1);
+    });
     closeBtn?.addEventListener("click", close);
     modal.addEventListener("click", (e) => {
       if (e.target === modal) close();
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !modal.hidden) close();
+      if (modal.hidden) return;
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowLeft") showIndex(currentIndex - 1);
+      if (e.key === "ArrowRight") showIndex(currentIndex + 1);
     });
   }
 
