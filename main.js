@@ -82,13 +82,22 @@
 
   function setupScrollEffects() {
     const header = document.getElementById("siteHeader");
+    const darkStage = document.getElementById("theme-stage");
     const onScroll = () => {
-      if (header) {
-        header.classList.toggle("is-scrolled", window.scrollY > 24);
+      if (!header) return;
+      header.classList.toggle("is-scrolled", window.scrollY > 12);
+
+      // 顶栏滚过深色舞台时自动切换为深色液态玻璃，保持高对比度通透感
+      if (darkStage) {
+        const rect = darkStage.getBoundingClientRect();
+        const headerH = header.offsetHeight || 48;
+        const overDark = rect.top <= headerH * 0.5 && rect.bottom > headerH * 0.5;
+        header.classList.toggle("is-over-dark", overDark);
       }
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
 
     // Apple 级渐显入场动画
     const reveals = document.querySelectorAll(".reveal");
@@ -241,11 +250,6 @@
         if (window.innerWidth > 768) setMobileMenuOpen(false);
       });
     }
-
-    const backToTopBtn = document.getElementById("backToTopBtn");
-    backToTopBtn?.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
   }
 
   async function init() {

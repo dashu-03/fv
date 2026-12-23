@@ -5,21 +5,21 @@
 
 :root {
   --bg-white: #ffffff;
-  --bg-studio: #f7f7f7;
-  --bg-service: #f5f5f5;
+  --bg-studio: #f5f5f7;
+  --bg-service: #f5f5f7;
   --bg-black: #0a0b0d;
   --bg-footer: #272727;
-  --ink-main: #1a1a1a;
-  --ink-secondary: #595959;
-  --ink-muted: #8c8c8c;
+  --ink-main: #1d1d1f;
+  --ink-secondary: #515154;
+  --ink-muted: #86868b;
   --ink-light: #ffffff;
-  --ink-light-muted: #b3b3b3;
-  --dji-blue: #0070d5;
-  --dji-blue-hover: #005ec2;
+  --ink-light-muted: #b3b3b8;
+  --dji-blue: #0071e3;
+  --dji-blue-hover: #0077ed;
   --border-subtle: rgba(0, 0, 0, 0.06);
   --gutter: 16px;
   --radius-pill: 999px;
-  --header-h: 52px;
+  --header-h: 48px;
   --container-max: 1200px;
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -34,19 +34,23 @@ html {
   width: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: var(--header-h);
-  overflow-x: clip;
 }
 
 body {
   width: 100%;
   margin: 0;
-  overflow-x: clip;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
   color: var(--ink-main);
   background: var(--bg-white);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+main,
+footer {
+  width: 100%;
+  overflow-x: clip;
 }
 
 /* 细雅克制的滚动条 */
@@ -125,30 +129,63 @@ img {
 }
 
 /* ===========================
-   亮色清爽顶栏（复刻 dji.com/cn 顶栏与黑线悬停）
+   液态玻璃吸顶导航栏（position: sticky 彻底杜绝移动端地址栏半裁切）
    =========================== */
 .site-header {
-  position: fixed;
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
   z-index: 100;
+  width: 100%;
   height: var(--header-h);
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid var(--border-subtle);
-  transition: background-color 0.25s ease, border-color 0.25s ease;
+  background: rgba(251, 251, 253, 0.72);
+  backdrop-filter: saturate(200%) blur(24px);
+  -webkit-backdrop-filter: saturate(200%) blur(24px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -0.5px 0 rgba(0, 0, 0, 0.08);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
 }
 
 .site-header.is-scrolled {
+  background: rgba(251, 251, 253, 0.68);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -0.5px 0 rgba(0, 0, 0, 0.09),
+    0 4px 20px rgba(0, 0, 0, 0.035);
+}
+
+/* 滚动经过深色舞台时自动切换为深色液态玻璃 */
+.site-header.is-over-dark:not(.is-menu-open) {
+  background: rgba(22, 22, 26, 0.68);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -0.5px 0 rgba(255, 255, 255, 0.1);
+}
+
+.site-header.is-over-dark:not(.is-menu-open) .brand-name,
+.site-header.is-over-dark:not(.is-menu-open) .mobile-menu-btn {
+  color: #f5f5f7;
+}
+
+.site-header.is-over-dark:not(.is-menu-open) .main-nav a {
+  color: rgba(245, 245, 247, 0.8);
+}
+
+.site-header.is-over-dark:not(.is-menu-open) .main-nav a:hover {
+  color: #ffffff;
+}
+
+.site-header.is-over-dark:not(.is-menu-open) .main-nav a::after {
   background: #ffffff;
-  border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+
+.site-header.is-over-dark:not(.is-menu-open) .version-plain {
+  color: rgba(245, 245, 247, 0.56);
 }
 
 .site-header.is-menu-open {
-  background: #ffffff;
-  border-bottom-color: transparent;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: none;
 }
 
 .header-inner {
@@ -231,7 +268,7 @@ img {
   font-weight: 400;
 }
 
-/* 复刻 dji.com/cn 顶栏与下载区紧凑大疆蓝胶囊（#0070D5） */
+/* 下载区高亮蓝胶囊（统一 #0071E3 + 顶部液态微光） */
 .btn-dji-blue {
   display: inline-flex;
   align-items: center;
@@ -241,17 +278,23 @@ img {
   padding: 0 15px;
   border: 0;
   border-radius: var(--radius-pill);
-  background: #0070d5;
+  background: var(--dji-blue);
   color: #ffffff;
   font-family: inherit;
   font-size: 12.5px;
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 0.18s ease;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 2px 10px rgba(0, 113, 227, 0.22);
+  transition: background-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .btn-dji-blue:hover {
-  background: #005bb0;
+  background: var(--dji-blue-hover);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 4px 14px rgba(0, 113, 227, 0.28);
 }
 
 .btn-dji-lg {
@@ -289,10 +332,16 @@ img {
 }
 
 .mobile-nav {
-  background: #ffffff;
-  padding: 8px 24px 24px;
-  border-bottom: 1px solid var(--border-subtle);
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.07);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: saturate(200%) blur(28px);
+  -webkit-backdrop-filter: saturate(200%) blur(28px);
+  padding: 6px 24px 24px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.08);
 }
 
 .mobile-nav[hidden] {
@@ -347,13 +396,15 @@ img {
 }
 
 /* ===========================
-   一、亮色纯棚拍首屏 Hero（干净浅灰白，高级通透）
+   一、亮色棚拍首屏 Hero（Apple 级清透微光画幅）
    =========================== */
 .hero {
   position: relative;
-  min-height: 92vh;
-  padding: calc(var(--header-h) + 56px) 24px 80px;
-  background: linear-gradient(180deg, #f3f5f8 0%, #f7f7f7 58%, #ffffff 100%);
+  min-height: calc(92vh - var(--header-h));
+  padding: 56px 24px 72px;
+  background:
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(235, 243, 255, 0.65) 0%, rgba(252, 241, 248, 0.24) 46%, rgba(255, 255, 255, 0) 80%),
+    #ffffff;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -374,21 +425,21 @@ img {
   margin: 0 0 10px;
   font-size: 14px;
   color: var(--ink-muted);
-  letter-spacing: 0.6px;
+  letter-spacing: 0.4px;
 }
 
 .hero-title {
-  margin: 0 0 10px;
-  font-size: clamp(42px, 5.4vw, 62px);
+  margin: 0 0 8px;
+  font-size: clamp(38px, 5.2vw, 60px);
   font-weight: 600;
   line-height: 1.08;
-  letter-spacing: 2.2px;
+  letter-spacing: -0.02em;
   color: var(--ink-main);
 }
 
 .hero-subtitle {
-  margin: 0 0 28px;
-  font-size: 19px;
+  margin: 0 0 26px;
+  font-size: clamp(17px, 2vw, 20px);
   color: #3a3d45;
 }
 
@@ -397,7 +448,60 @@ img {
   align-items: center;
   justify-content: center;
   gap: 14px;
-  margin-bottom: 54px;
+  margin-bottom: 48px;
+}
+
+/* Apple 实心高亮蓝胶囊 + 液态玻璃描边胶囊 */
+.btn-apple-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: var(--dji-blue);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 400;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 2px 10px rgba(0, 113, 227, 0.22);
+  transition: background-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.btn-apple-primary:hover {
+  background: var(--dji-blue-hover);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 4px 14px rgba(0, 113, 227, 0.28);
+}
+
+.btn-apple-glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--dji-blue);
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  color: var(--dji-blue);
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 400;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-apple-glass:hover {
+  background: var(--dji-blue);
+  color: #ffffff;
 }
 
 /* 复刻大疆首屏极简 1px 细描边空心胶囊（图 2 风格） */
@@ -548,29 +652,43 @@ img {
 .dji-pair-grid {
   display: grid;
   grid-template-columns: 1.58fr 1fr;
-  gap: var(--gutter);
-  padding: 0 var(--gutter);
+  gap: 20px;
+  width: 100%;
+  padding: 0 20px;
 }
 
 .dji-pair-grid.pair-reverse {
   grid-template-columns: 1fr 1.58fr;
 }
 
-/* 复刻 dji.com/cn 0px 利落直角浅灰棚拍卡 + 上方居中文字 + 下方产品 */
+/* 清透白玻圆角展示卡（告别灰暗底块，通透干净） */
 .dji-card {
-  background: var(--bg-studio);
-  padding: 48px 36px 44px;
+  background: linear-gradient(180deg, #ffffff 0%, #fafbff 100%);
+  border: 1px solid rgba(15, 23, 42, 0.065);
+  border-radius: 24px;
+  box-shadow:
+    0 4px 24px rgba(15, 23, 42, 0.035),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  padding: 46px 36px 42px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   text-align: center;
   overflow: hidden;
+  transition: box-shadow 0.28s var(--ease-smooth), border-color 0.28s ease;
+}
+
+.dji-card:hover {
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow:
+    0 12px 36px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
 .dji-card-head {
   max-width: 480px;
-  margin-bottom: 36px;
+  margin-bottom: 32px;
 }
 
 .dji-eyebrow {
@@ -589,7 +707,7 @@ img {
 }
 
 .dji-card-head h3 {
-  margin: 0 0 8px;
+  margin: 0;
   font-size: 22px;
   font-weight: 600;
   color: var(--ink-main);
@@ -600,30 +718,6 @@ img {
   font-size: 14.5px;
   color: var(--ink-secondary);
   line-height: 1.65;
-}
-
-.dji-links {
-  display: inline-flex;
-  align-items: center;
-  gap: 24px;
-}
-
-.dji-text-link {
-  border: 0;
-  background: transparent;
-  padding: 0;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 400;
-  color: #333333;
-  cursor: pointer;
-  transition: color 0.18s ease;
-}
-
-.dji-text-link:hover {
-  color: var(--dji-blue);
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
 .dji-card-media {
@@ -642,23 +736,33 @@ img {
   width: 232px;
 }
 
-/* 视频播放四大进阶能力卡片（沿用大疆 16px 白缝 + 浅灰直角卡片风格） */
+/* 视频播放四大进阶能力卡片（与上方清透白玻卡片统一风格） */
 .dji-feature-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--gutter);
-  padding: var(--gutter) var(--gutter) 0;
+  gap: 20px;
+  width: 100%;
+  padding: 20px 20px 0;
 }
 
 .dji-mini-card {
-  background: var(--bg-studio);
-  padding: 32px 28px;
+  background: linear-gradient(180deg, #ffffff 0%, #fafbff 100%);
+  border: 1px solid rgba(15, 23, 42, 0.065);
+  border-radius: 20px;
+  box-shadow:
+    0 2px 16px rgba(15, 23, 42, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  padding: 28px 26px;
   text-align: left;
-  transition: background-color 0.2s ease;
+  transition: transform 0.24s var(--ease-smooth), box-shadow 0.24s ease, border-color 0.24s ease;
 }
 
 .dji-mini-card:hover {
-  background: #f0f1f3;
+  transform: translateY(-2px);
+  border-color: rgba(15, 23, 42, 0.11);
+  box-shadow:
+    0 10px 28px rgba(15, 23, 42, 0.055),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
 .mini-kicker {
@@ -735,8 +839,13 @@ img {
   padding: 4px;
   display: inline-flex;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 10px 28px rgba(0, 0, 0, 0.28);
 }
 
 .seg-pill {
@@ -844,20 +953,17 @@ img {
   color: var(--ink-secondary);
 }
 
-.zoom-hint {
-  margin: 32px 0 0;
-  text-align: center;
-  font-size: 12.5px;
-  color: var(--ink-muted);
-}
-
 /* ===========================
-   五、清爽浅灰下载带（复刻 dji.com/cn 页脚前浅灰服务区）
+   五、通透浅光下载带
    =========================== */
 .download-band {
-  background: var(--bg-service);
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(235, 243, 255, 0.5) 0%, rgba(255, 255, 255, 0) 75%),
+    #ffffff;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
   padding: 96px 0;
-  margin-top: 32px;
+  margin-top: 40px;
 }
 
 .download-inner {
@@ -1042,49 +1148,6 @@ img {
   color: #70737a;
 }
 
-/* 右下角克制黑白浮标 */
-.fab-stack {
-  position: fixed;
-  right: 24px;
-  bottom: 28px;
-  z-index: 95;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.fab-btn {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 1px solid rgba(26, 26, 28, 0.08);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
-  transition: transform 0.18s ease;
-}
-
-.fab-btn:hover {
-  transform: translateY(-2px);
-}
-
-.fab-light {
-  background: rgba(255, 255, 255, 0.94);
-  color: var(--ink-main);
-}
-
-.fab-blue {
-  background: #0070d5;
-  color: #ffffff;
-  border-color: transparent;
-}
-
-.fab-blue:hover {
-  background: #005bb0;
-}
-
 /* 极简亮色高清看图画廊（纯白磨砂 + 无圆框极简 × + 柔滑缩放动效） */
 @keyframes lbFadeIn {
   from {
@@ -1220,7 +1283,7 @@ img {
 @media (max-width: 768px) {
   .container,
   .header-inner {
-    padding: 0 20px;
+    padding: 0 18px;
   }
 
   .main-nav,
@@ -1234,7 +1297,15 @@ img {
 
   .hero {
     min-height: auto;
-    padding: calc(var(--header-h) + 40px) 20px 64px;
+    padding: 36px 20px 44px;
+  }
+
+  .hero-actions {
+    margin-bottom: 34px;
+  }
+
+  .hero-device-stage {
+    padding-bottom: 12px;
   }
 
   .hw-hero-tablet {
@@ -1246,6 +1317,53 @@ img {
     width: 28%;
     margin-left: -10%;
     margin-bottom: -8px;
+  }
+
+  .feature-section {
+    padding: 44px 0 12px;
+  }
+
+  .feature-section + .feature-section {
+    padding-top: 44px;
+  }
+
+  .section-title-block {
+    margin-bottom: 24px;
+  }
+
+  .section-title-block h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  .section-title-block p {
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+
+  .dji-pair-grid {
+    padding: 0 14px;
+    gap: 14px;
+  }
+
+  .dji-feature-strip {
+    grid-template-columns: 1fr;
+    padding: 14px 14px 0;
+    gap: 14px;
+  }
+
+  .dji-card {
+    padding: 32px 18px 28px;
+    border-radius: 20px;
+  }
+
+  .dji-card-head {
+    margin-bottom: 22px;
+  }
+
+  .dji-mini-card {
+    padding: 22px 18px;
+    border-radius: 18px;
   }
 
   .lightbox-backdrop {
@@ -1265,27 +1383,14 @@ img {
     border-radius: 17px;
   }
 
-  .dji-card {
-    padding: 40px 20px 36px;
-  }
-
-  .dji-feature-strip {
-    grid-template-columns: 1fr;
-  }
-
   .section-obsidian,
   .download-band,
   .changelog-section {
-    padding: 76px 0;
+    padding: 60px 0;
   }
 
   .log-row {
     grid-template-columns: 1fr;
     gap: 10px;
-  }
-
-  .fab-stack {
-    right: 16px;
-    bottom: 20px;
   }
 }
